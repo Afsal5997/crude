@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farming Equipment Rental</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gradient-to-br from-green-100 to-green-300 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-green-700 text-white p-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold tracking-wide">🌱 AgroRent</h1>
+      <nav class="space-x-6 hidden sm:block">
+        <a href="#" class="hover:text-yellow-300 transition">Home</a>
+        <a href="#" class="hover:text-yellow-300 transition">Equipment</a>
+        <a href="#" class="hover:text-yellow-300 transition">Pricing</a>
+        <a href="#" class="hover:text-yellow-300 transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Add Equipment Form -->
+  <section class="max-w-4xl mx-auto bg-white shadow-lg rounded-2xl p-6 mt-6">
+    <h2 class="text-2xl font-bold text-green-800 mb-4 text-center">Manage Equipment</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
+      <input type="text" id="equipName" placeholder="Equipment Name" class="border p-2 rounded w-full">
+      <input type="text" id="equipDesc" placeholder="Description" class="border p-2 rounded w-full">
+      <input type="number" id="equipPrice" placeholder="Price (₹/day)" class="border p-2 rounded w-full">
+      <button onclick="addEquipment()" id="submitBtn" class="bg-green-600 text-white px-4 py-2 rounded-xl hover:bg-green-700">
+        Add
+      </button>
+    </div>
+  </section>
+
+  <!-- Equipment Cards -->
+  <section class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 py-8" id="equipmentList">
+    <!-- JS will render cards here -->
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-green-700 text-white text-center py-4 mt-auto">
+    <p>&copy; 2025 AgroRent. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const equipments = [
+      { name: "Tractor", desc: "Powerful tractors for plowing, tilling, and hauling.", price: 800 },
+      { name: "Seeder", desc: "Automatic seeders for faster and precise sowing.", price: 500 },
+      { name: "Harvester", desc: "Combine harvesters to save time and maximize crop collection.", price: 1500 }
+    ];
+
+    let editIndex = null;
+
+    function renderEquipments() {
+      const container = document.getElementById("equipmentList");
+      container.innerHTML = "";
+
+      equipments.forEach((equip, index) => {
+        container.innerHTML += `
+          <div class="bg-white shadow-lg rounded-2xl p-4 hover:scale-105 transition">
+            <h3 class="text-xl font-bold text-green-700">${equip.name}</h3>
+            <p class="text-gray-600 mt-2">${equip.desc}</p>
+            <div class="flex justify-between items-center mt-4">
+              <span class="font-bold text-green-800">₹${equip.price}/day</span>
+              <div class="space-x-2">
+                <button onclick="editEquipment(${index})" class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">Edit</button>
+                <button onclick="deleteEquipment(${index})" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function addEquipment() {
+      const name = document.getElementById("equipName").value;
+      const desc = document.getElementById("equipDesc").value;
+      const price = document.getElementById("equipPrice").value;
+
+      if (!name || !desc || !price) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      if (editIndex === null) {
+        equipments.push({ name, desc, price });
+      } else {
+        equipments[editIndex] = { name, desc, price };
+        editIndex = null;
+        document.getElementById("submitBtn").innerText = "Add";
+      }
+
+      document.getElementById("equipName").value = "";
+      document.getElementById("equipDesc").value = "";
+      document.getElementById("equipPrice").value = "";
+
+      renderEquipments();
+    }
+
+    function editEquipment(index) {
+      document.getElementById("equipName").value = equipments[index].name;
+      document.getElementById("equipDesc").value = equipments[index].desc;
+      document.getElementById("equipPrice").value = equipments[index].price;
+      editIndex = index;
+      document.getElementById("submitBtn").innerText = "Update";
+    }
+
+    function deleteEquipment(index) {
+      if (confirm("Are you sure you want to delete this equipment?")) {
+        equipments.splice(index, 1);
+        renderEquipments();
+      }
+    }
+
+    renderEquipments();
+  </script>
+
+</body>
+</html>
